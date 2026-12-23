@@ -7,7 +7,7 @@ set -eu
 source env.sh
 
 KVER=$(uname -r)
-KSRC=KERNEL_DIR
+KSRC=$KERNEL_DIR
 DIR=$(cd "$(dirname "$0")" && pwd)
 KO="$DIR/prebuilt/$KVER/wcn36xx.ko"
 
