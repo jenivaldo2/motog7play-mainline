@@ -1,0 +1,13 @@
+linux/
+*.dtb
+*.dtbo
+*.ko
+*.o
+*.img
+*.img.xz
+*.img.zst
+
+# Backups locais da DTS (nao subir)
+dts/baks/
+dts/ultimos/
+dts/dtbs/
