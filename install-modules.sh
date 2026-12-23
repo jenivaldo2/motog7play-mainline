@@ -13,11 +13,8 @@ SRC=${1:-./modules}
 KERNEL_RELEASE=$(uname -r)
 MODULE_DIR="/lib/modules/$KERNEL_RELEASE"
 
-if [ "$KERNEL_RELEASE" != "7.0.9-msm8953" ]; then
-    echo "Error: these modules are for kernel 7.0.9-msm8953." >&2
-    echo "Running kernel: $KERNEL_RELEASE" >&2
-    exit 1
-fi
+# No fixed kernel version here: each module's vermagic is checked
+# against the running kernel before installing.
 
 if [ ! -e "$SRC" ]; then
     echo "Error: not found: $SRC" >&2
@@ -91,3 +88,4 @@ fi
 echo
 echo "Network interfaces:"
 ip -br link 2>/dev/null || ip link
+

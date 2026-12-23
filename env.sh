@@ -8,9 +8,10 @@
 #   KERNEL_DIR  = $PROJECT_DIR/linux
 #   K           = same as KERNEL_DIR (used by compile.sh)
 
-PROJECT_DIR=$(pwd)
-KERNEL_DIR="$PROJECT_DIR/linux"
-K="$KERNEL_DIR"
+PROJECT_DIR=${PROJECT_DIR:-$(pwd)}
+KERNEL_DIR=${KERNEL_DIR:-"$PROJECT_DIR/linux"}
+K=${K:-"$KERNEL_DIR"}
+
 
 export PROJECT_DIR KERNEL_DIR K
 

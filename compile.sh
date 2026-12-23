@@ -6,8 +6,7 @@
 #   K=/path/to/linux ./compile.sh
 #   K=/path/to/linux ./compile.sh /path/to/output.dtb
 #
-# The drivers/modules for this port were built for kernel 7.0.9,
-# so the kernel tree used here should be 7.0.9 as well.
+# The kernel tree should match the running device's kernel version.
 set -eu
 
 if [ -z "${K:-}" ] && [ -f ./env.sh ]; then
@@ -16,7 +15,7 @@ fi
 K=${K:-$(pwd)/linux}
 DTS=${DTS:-./dts/sdm632-motorola-channel.dts}
 OUT=${1:-./sdm632-motorola-channel.dtb}
-EXPECTED_KERNEL=${EXPECTED_KERNEL:-7.0.9}
+EXPECTED_KERNEL=${EXPECTED_KERNEL:-$(uname -r | sed -n 's/^\([0-9][0-9]*\.[0-9][0-9]*\(\.[0-9][0-9]*\)\?\).*/\1/p')}
 
 if [ ! -f "$DTS" ]; then
     echo "Error: DTS not found: $DTS" >&2
@@ -45,7 +44,7 @@ if [ -f "$K/Makefile" ]; then
     echo "Kernel tree: $K ($KERNEL_VERSION)"
     if [ "$KERNEL_VERSION" != "$EXPECTED_KERNEL" ]; then
         echo "Warning: expected kernel $EXPECTED_KERNEL, found $KERNEL_VERSION." >&2
-        echo "The .ko modules were built for $EXPECTED_KERNEL and may not load." >&2
+        echo "Modules built for another kernel may not load." >&2
     fi
 fi
 
