@@ -2,6 +2,9 @@
 
 # By Jenivaldo, send an mail to me jenivaldoramos123@gmail.com
 
+# telegram@ https://t.me/nura_ports 
+
+
 > **Status: work in progress.** This is a heavily modified and customized
 > derivative, maintained by Jenivaldo as part of the Nura Ports Motorola
 > project. It is **not** an official release of the original project or of
