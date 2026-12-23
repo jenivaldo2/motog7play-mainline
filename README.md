@@ -1,5 +1,7 @@
 # Linux for Motorola Moto G7 Play (channel) — Mainline kernel
 
+# By Jenivaldo, send an mail to me jenivaldoramos123@gmail.com
+
 > **Status: work in progress.** This is a heavily modified and customized
 > derivative, maintained by Jenivaldo as part of the Nura Ports Motorola
 > project. It is **not** an official release of the original project or of
@@ -56,16 +58,6 @@ Not working yet:
 
 ## Download
 
-<!-- TODO (Jenivaldo): add the release link once the image is published. -->
-
-The system image (`.img`, ~4 GB uncompressed) is **not** stored in this Git
-repository. It is published as a compressed asset on the GitHub Releases
-page, together with a `sha256` checksum so you can verify the download:
-
-```bash
-sha256sum -c <image-file>.img.xz.sha256
-xz -d <image-file>.img.xz
-```
 
 > Flashing an experimental image can brick your device. Back up your data
 > and proceed at your own risk.
@@ -74,13 +66,13 @@ xz -d <image-file>.img.xz
 
 ```bash
 ./dependencies-install.sh   # build dependencies (postmarketOS/Alpine)
-./download-kernel.sh        # pinned kernel v7.0.9-r0 (msm8953-mainline)
+./download-kernel.sh        # pinned kernel v7.* (msm8953-mainline)
 ./compile.sh                # builds sdm632-motorola-channel.dtb
 ./install-modules.sh ./modules
 ```
 
 `env.sh` sets `PROJECT_DIR`, `KERNEL_DIR` and `K` from the current folder.
-The build pins kernel **7.0.9**, its `.config` (in `configs/`) and the
+The build pins kernel **7.**, its `.config` (in `configs/`) and the
 compiler version used, so the resulting modules match the shipped drivers
 even if postmarketOS moves to a newer default kernel.
 
