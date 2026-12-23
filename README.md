@@ -13,9 +13,9 @@ This repository contains a mainline Linux port for the Motorola Moto G7 Play
 (codename **channel**), with a custom device tree (DTS) that differs
 substantially from the base project.
 
-- **Kernel version (pinned): 7.0.9** — not the latest postmarketOS kernel.
+- **Kernel version (pinned): 7.** — not the latest postmarketOS kernel.
 - The drivers and kernel modules (`.ko`) in this port were built specifically
-  for kernel **7.0.9**. Modules built for a different kernel version will
+  for kernel **7.**. Modules built for a different kernel version will
   generally not load, so the kernel version is pinned in the build
   configuration. Do not let pmbootstrap silently switch to a newer kernel.
 
@@ -25,9 +25,9 @@ substantially from the base project.
 .
 ├── dts/        Custom device tree sources for channel
 ├── drivers/    Driver source code (not only compiled .ko files)
-├── configs/    Kernel 7.0.9 configuration (.config)
+├── configs/    Kernel 7.* configuration (.config)
 ├── patches/    Patches applied on top of the base
-├── pmaports/   postmarketOS packaging, pinning kernel 7.0.9
+├── pmaports/   postmarketOS packaging, pinning kernel 7.*
 ├── scripts/    (reserved)
 ├── *.sh        Build/install scripts (see below)
 ├── MODULES.md  Kernel modules and the Wi-Fi fix
@@ -85,7 +85,7 @@ This project is based on **moto-g7-play-mainline by harbefas**:
 https://github.com/harbefas/moto-g7-play-mainline
 
 It has been heavily modified and customized by Jenivaldo, including a
-different DTS and a pinned 7.0.9 kernel. See [CREDITS.md](CREDITS.md) for
+different DTS and a pinned 7.* kernel. See [CREDITS.md](CREDITS.md) for
 the full list of upstream credits.
 
 ## License
@@ -94,7 +94,6 @@ Per-file SPDX headers apply, following the base project:
 
 - Device tree sources: **BSD-3-Clause**
 - Kernel drivers: **GPL-2.0-only**
-- sxmo device profile: **AGPL-3.0-only**
 - Battery script: **GPL-2.0-only**
 
 See the [LICENSES](LICENSES/) folder. Original copyright and SPDX headers
