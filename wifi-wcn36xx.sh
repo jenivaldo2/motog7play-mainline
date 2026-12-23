@@ -4,8 +4,10 @@
 # Variável opcional: KSRC=/caminho/do/kernel
 set -eu
 
+source env.sh
+
 KVER=$(uname -r)
-KSRC=${KSRC:-/media/sd_card/qcom-msm8953/linux}
+KSRC=KERNEL_DIR
 DIR=$(cd "$(dirname "$0")" && pwd)
 KO="$DIR/prebuilt/$KVER/wcn36xx.ko"
 
