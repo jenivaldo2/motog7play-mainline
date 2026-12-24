@@ -1,0 +1,1 @@
+savedcmd_panel-motorola-channel-569-djn.ko := ld.lld -r -EL  -maarch64elf -z norelro -z noexecstack --build-id=sha1  -T /home/niv/linux/scripts/module.lds -o panel-motorola-channel-569-djn.ko panel-motorola-channel-569-djn.o panel-motorola-channel-569-djn.mod.o .module-common.o
