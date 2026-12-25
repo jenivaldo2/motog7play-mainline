@@ -1,7 +1,5 @@
 # Linux for Motorola Moto G7 Play (channel) — Mainline kernel
 
-# By Jenivaldo, send an mail to me jenivaldoramos123@gmail.com
-
 # telegram@ https://t.me/nura_ports 
 
 
@@ -16,9 +14,9 @@ This repository contains a mainline Linux port for the Motorola Moto G7 Play
 (codename **channel**), with a custom device tree (DTS) that differs
 substantially from the base project.
 
-- **Kernel version (pinned): 7.** — not the latest postmarketOS kernel.
+- **Kernel version (pinned): =>7  — not the latest postmarketOS kernel.
 - The drivers and kernel modules (`.ko`) in this port were built specifically
-  for kernel **7.**. Modules built for a different kernel version will
+  for kernel. Modules built for a different kernel version will
   generally not load, so the kernel version is pinned in the build
   configuration. Do not let pmbootstrap silently switch to a newer kernel.
 
@@ -28,14 +26,14 @@ substantially from the base project.
 .
 ├── dts/        Custom device tree sources for channel
 ├── drivers/    Driver source code (not only compiled .ko files)
-├── configs/    Kernel 7.* configuration (.config)
+├── configs/    Kernel configuration (.config)
 ├── patches/    Patches applied on top of the base
 ├── pmaports/   postmarketOS packaging, pinning kernel 7.*
-├── scripts/    (reserved)
-├── *.sh        Build/install scripts (see below)
+├── scripts/    (scripts)
 ├── MODULES.md  Kernel modules and the Wi-Fi fix
 ├── LICENSES/   License texts (see "License" below)
 └── CREDITS.md  Credits and upstream acknowledgements
+└── ./compile TO BUILD THE PROJECT
 ```
 
 ## Hardware status
@@ -65,17 +63,8 @@ Not working yet:
 > Flashing an experimental image can brick your device. Back up your data
 > and proceed at your own risk.
 
-## Building
-
-```bash
-./dependencies-install.sh   # build dependencies (postmarketOS/Alpine)
-./download-kernel.sh        # pinned kernel v7.* (msm8953-mainline)
-./compile.sh                # builds sdm632-motorola-channel.dtb
-./install-modules.sh ./modules
-```
-
 `env.sh` sets `PROJECT_DIR`, `KERNEL_DIR` and `K` from the current folder.
-The build pins kernel **7.**, its `.config` (in `configs/`) and the
+The build pins kernel, its `.config` (in `configs/`) and the
 compiler version used, so the resulting modules match the shipped drivers
 even if postmarketOS moves to a newer default kernel.
 
@@ -88,7 +77,7 @@ This project is based on **moto-g7-play-mainline by harbefas**:
 https://github.com/harbefas/moto-g7-play-mainline
 
 It has been heavily modified and customized by Jenivaldo, including a
-different DTS and a pinned 7.* kernel. See [CREDITS.md](CREDITS.md) for
+different DTS and a pinned => 7 kernel. See [CREDITS.md](CREDITS.md) for
 the full list of upstream credits.
 
 ## License
