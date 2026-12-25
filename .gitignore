@@ -7,6 +7,9 @@ linux/
 *.img.xz
 *.img.zst
 
+# 
+backups/
+
 # Backups locais da DTS (nao subir)
 dts/baks/
 dts/ultimos/

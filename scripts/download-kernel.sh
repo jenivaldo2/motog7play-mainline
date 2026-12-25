@@ -16,7 +16,7 @@
 set -eu
 
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-PROJECT_DIR=${PROJECT_DIR:-"$SCRIPT_DIR"}
+PROJECT_DIR=${PROJECT_DIR:-"$(dirname "$SCRIPT_DIR")"}
 
 if [ -f "$SCRIPT_DIR/env.sh" ]; then
     . "$SCRIPT_DIR/env.sh" >/dev/null
@@ -96,3 +96,4 @@ echo "  Version:   $TREE_VERSION"
 echo "  Commit:    $(git -C "$KERNEL_DIR" rev-parse HEAD)"
 echo
 echo "Next: ./prepare.sh"
+
