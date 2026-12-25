@@ -17,7 +17,7 @@ Confira a integridade depois de baixar:
 
 ```sh
 sha256sum firmware-motorola-channel.zip
-40e551f20ce13a44e1dd9a8a594958818e16a76456adba0c48a52e21376b3811  firmware-motorola-channel-master.zip
+ad31e98d7852aa46ddb45fbaf97d196489d1b7ac529476356c09f4c06196c0fb  ../firmware-motorola-channel.zip
 ```
 
 e compare com o sha256 publicado na release.
